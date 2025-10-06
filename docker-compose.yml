@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: ./src/Management/Management.Api/Dockerfile
+    container_name: supplychain-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__postgresdb=Host=postgres;Port=5432;Database=supplychainmanagement;Username=supplychain_user;Password=Dev123Pass;Include Error Detail=true
+    depends_on:
+      - postgres
+    networks:
+      - supplychain-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: supplychain-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=supplychainmanagement
+      - POSTGRES_USER=supplychain_user
+      - POSTGRES_PASSWORD=Dev123Pass
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - supplychain-network
+
+volumes:
+  postgres-data:
+
+networks:
+  supplychain-network:
+    driver: bridge

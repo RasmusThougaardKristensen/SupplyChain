@@ -40,11 +40,3 @@ The API must be able to respond to 3 or more of the following queries and update
 **What I could have improved**
 - Branch out from main for each tasks(Bullet points)
   - Allow coworker to continue or look at the code remote
-
-**TODOs**
-- Add repository and move filtering to the repository layer. At the moment it happens in application layer.
-- Modify response of endpoint to be more clear and useful
-- Make it optional to query warehouse inventory - Task: make it possible to query a warehouse for SKUs that have at most X units in stock.
-- Add Docker
-- Use AWS
-- 
