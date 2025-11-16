@@ -1,7 +1,5 @@
 provider "azurerm" {
   features {}
-
-  subscription_id = "cba98166-e4c5-4425-9df3-3db44a13dcc5"
 }
 
 module "postgresql" {
